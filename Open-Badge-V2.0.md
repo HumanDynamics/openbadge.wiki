@@ -31,4 +31,34 @@ Then, connect the badge to the programmer using the headers. Make sure that the 
 
 After you Plug in the USB Shield to your computer, it will be recognized as a new COM port. Chose this as the target port in the Arduino IDE.
 
-# Usage
+# Badge Server
+## Background
+Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested on Ubuntu (14.04), 
+
+Every time a badge is turned on, it will wait for a server to connect and send the current time so it can initialize the badge's internal clock.
+
+## installation
+The first thing you need is to download and install [BlueZ](http://www.bluez.org/download/) version 5.29 or higher:
+```
+wget http://www.kernel.org/pub/linux/bluetooth/bluez-5.37.tar.xz
+tar xf bluez-5.37.tar.xz
+cd bluez-5.37
+mkdir release
+../configure --disable-systemd
+make -j4
+sudo make install
+```
+
+Then you need to establish a new Python Virtualenv
+```
+cd Place/Where/You/Store/Envs/
+virtualenv env
+source env/bin/activate
+```
+
+Finally clone the project and install the requirements
+```
+git clone https://github.com/HumanDynamics/OpenBadge.git
+cd OpenBadge
+pip install -r requirements.txt
+```
