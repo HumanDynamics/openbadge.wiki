@@ -33,7 +33,7 @@ After you Plug in the USB Shield to your computer, it will be recognized as a ne
 
 # Badge Server
 ## Background
-Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested on Ubuntu (14.04), 
+Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian, but can also run on iOS.
 
 Every time a badge is turned on, it will wait for a server to connect and send the current time so it can initialize the badge's internal clock.
 
@@ -62,3 +62,10 @@ git clone https://github.com/HumanDynamics/OpenBadge.git
 cd OpenBadge
 pip install -r requirements.txt
 ```
+
+## Usage
+1. Go to the Badge server library: src/RFDuino_server
+2. Create a file called "device_macs.txt", and enter the MAC addresses of your badges. The format for this file is <MAC ADDRESS> <nickname>. Please use the following format for the MAC address: AA:BB:CC:DD:EE:FF
+3. Start the server: sudo ./badge_server.py pull
+
+The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available.
