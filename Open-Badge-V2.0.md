@@ -9,7 +9,8 @@ The first badges we released as an Open Source badges are the 2nd version, and w
 # Programming
 These badges use the RFDuino SoC, and therefore support Arduino code. In order to compile your own firmware, you will need the following Arduino Libraries
 * RFDuino libraries. Installation instructions can be found [here](https://github.com/RFduino/RFduino/blob/master/README.md).
-
+* The latest time library. Can be found [here](https://github.com/PaulStoffregen/Time.git)
+* The Lazarus library. A discussion and download links can be found [here](http://forum.rfduino.com/index.php?topic=801.0)
 
 # Uploading your code to the badge
 What you'll need:
