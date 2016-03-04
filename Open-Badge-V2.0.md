@@ -69,3 +69,13 @@ pip install -r requirements.txt
 3. Start the server: sudo ./badge_server.py pull
 
 The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available.
+
+## Data and data format
+The badge server stores the data received from each badge in a separate file (each file name is based on the MAC address). Data is stored in CSV format with the following structure:
+
+datetime,voltage,sample length,array of samples
+
+* datetime is in YYYY-MM-DD HH24:MI:SS format. For example: 2016-03-04 12:53:30)
+* voltage is the voltage of the battery at the time the sample was taken. When the voltage drops below 2.4V data might be noisy
+* Sample length is the time, in milliseconds, that each sample represents (or time between samples). This is typically set to 250ms
+* Samples array is an array of bytes, each represents one sample. The spacing between samples always equals sample length
