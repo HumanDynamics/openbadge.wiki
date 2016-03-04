@@ -75,7 +75,7 @@ The badge server stores the data received from each badge in a separate file (ea
 
 datetime,voltage,sample length,array of samples
 
-* datetime is in YYYY-MM-DD HH24:MI:SS format. For example: 2016-03-04 12:53:30)
+* datetime is in YYYY-MM-DD HH24:MI:SS format. For example: 2016-03-04 12:53:30
 * voltage is the voltage of the battery at the time the sample was taken. When the voltage drops below 2.4V data might be noisy
 * Sample length is the time, in milliseconds, that each sample represents (or time between samples). This is typically set to 250ms
 * Samples array is an array of bytes, each represents one sample. The spacing between samples always equals sample length
