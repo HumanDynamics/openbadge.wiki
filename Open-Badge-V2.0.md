@@ -40,6 +40,8 @@ Every time a badge is turned on, it will wait for a server to connect and send t
 ## installation
 Install dependencies:
 ```
+sudo apt-get update
+sudo apt-get upgrade
 sudo apt-get -y install libdbus-1-dev libdbus-glib-1-dev libglib2.0-dev libical-dev libreadline-dev libudev-dev libusb-dev make
 ```
 
