@@ -38,7 +38,12 @@ Once you finish programming all of your badges, you can use the badge server to 
 Every time a badge is turned on, it will wait for a server to connect and send the current time so it can initialize the badge's internal clock.
 
 ## installation
-The first thing you need is to download and install [BlueZ](http://www.bluez.org/download/) version 5.29 or higher:
+Install dependencies:
+```
+sudo apt-get -y install libdbus-1-dev libdbus-glib-1-dev libglib2.0-dev libical-dev libreadline-dev libudev-dev libusb-dev make
+```
+
+Download and install [BlueZ](http://www.bluez.org/download/) version 5.29 or higher:
 ```
 wget http://www.kernel.org/pub/linux/bluetooth/bluez-5.37.tar.xz
 tar xf bluez-5.37.tar.xz
