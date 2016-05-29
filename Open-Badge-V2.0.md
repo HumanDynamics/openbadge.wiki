@@ -67,7 +67,7 @@ Finally clone the project and install the requirements
 ```
 git clone https://github.com/HumanDynamics/OpenBadge.git
 cd OpenBadge
-pip install -r requirements.txt
+sudo pip install -r requirements.txt
 ```
 
 ## Usage
