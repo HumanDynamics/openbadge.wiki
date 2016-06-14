@@ -55,6 +55,8 @@ After you fabricate the adapter, add the programming headers as shown in these i
 
 [[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3_top.jpg]]
 
+When using the programmer, make sure to align the programming pins correctly.
+
 # Badge Server
 ## Background
 Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian.
