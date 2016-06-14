@@ -15,9 +15,9 @@ This is the second release of the Open Badge as an Open Source project. In this 
 ## Setting up the tool-chain for nRF51
 * A good tutorial for setting up the tool-chain can be found here - http://www.funwithelectronics.com/?id=168
 * Alternatively, install the following pakcages:
-** nRF51 SDK for linux, version 8.X. Can be found [here](https://developer.nordicsemi.com/nRF51_SDK/)
-** JLink Software and documentation pack. Can be found [here](https://www.segger.com/jlink-software.html)
-** GCC-arm-embedded. Can be found [here](https://launchpad.net/gcc-arm-embedded/+download)
+.* nRF51 SDK for linux, version 8.X. Can be found [here](https://developer.nordicsemi.com/nRF51_SDK/)
+.* JLink Software and documentation pack. Can be found [here](https://www.segger.com/jlink-software.html)
+.* GCC-arm-embedded. Can be found [here](https://launchpad.net/gcc-arm-embedded/+download)
 * Set NRF_SDK_PATH in you .cshrc, .bashrc or .zshrc. For example: 
     export NRF_SDK_PATH=/opt/nrf51sdk
 
