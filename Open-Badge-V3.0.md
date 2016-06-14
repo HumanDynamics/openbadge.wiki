@@ -1,8 +1,5 @@
-
-Under construction.
-
 # Intro
-This is the second release of the Open Badge as an Open Source project. In this version, we are using a nRF51  module and the SoftDevice stack (instead of RFduino and Arduino). This allows us better flexibility and gives us access to more features, such as scanning for other devices within range.
+This is the second release of the Open Badge as an Open Source project. In this version, we used an nRF51  module and wrote the code in C using SoftDevice stack (instead of RFduino and Arduino). This allows us better flexibility and gives us access to more features, such as scanning for other devices within range.
 
 [[https://github.com/HumanDynamics/OpenBadge/blob/master/images/v3_badge.jpg]]
 
@@ -12,24 +9,38 @@ This is the second release of the Open Badge as an Open Source project. In this 
 * src/nRF_server - server/base station code
 
 # Compiling the firmware
-## Setting up the tool-chain for nRF51
+First, you will need to setup the tool-chain for nRF51:
 * A good tutorial for setting up the tool-chain can be found here - http://www.funwithelectronics.com/?id=168
-* Alternatively, install the following pakcages:
-.* nRF51 SDK for linux, version 8.X. Can be found [here](https://developer.nordicsemi.com/nRF51_SDK/)
-.* JLink Software and documentation pack. Can be found [here](https://www.segger.com/jlink-software.html)
-.* GCC-arm-embedded. Can be found [here](https://launchpad.net/gcc-arm-embedded/+download)
+* Alternatively, install the following packages:
+   * nRF51 SDK for linux, version 8.X. Can be found [here](https://developer.nordicsemi.com/nRF51_SDK/)
+   * JLink Software and documentation pack. Can be found [here](https://www.segger.com/jlink-software.html)
+   * GCC-arm-embedded. Can be found [here](https://launchpad.net/gcc-arm-embedded/+download)
 * Set NRF_SDK_PATH in you .cshrc, .bashrc or .zshrc. For example: 
-    export NRF_SDK_PATH=/opt/nrf51sdk
+`export NRF_SDK_PATH=/opt/nrf51sdk`
 
-## 
+Next, go to the firmware folder (e.g. firmware/nRF_badge/data_collector). Here, you can find a Makefile that can be used for compiling the code and running various badge-related actions. Each command receives a board/option and an action: make <board> <actions> . 
 
+Avilable board definitions:
+* badge_03v4 - compiles the code for the latest layout
+* badge_03v4_noDebug - same as above, with debugging features turned off (no UART message). Useful for production
+* badge_03v4_tester - compiles a tester code for the badge. Useful for testing new badges
+
+Actions:
+* flashUnlock - set flags required to enable erasing/programming of flash (only required for brand new NRF51 chips)
+* flashErase - erase all flash (including softdevice)
+* flashS130 - flash S130 (BLE simultaneous central/peripheral) softdevice"
+* flashAPP - flash the badge firmware (after the softdevice)
+
+For example, `make badge_03v4_noDebug flashUnlock flashErase flashS130 flashAPP` will compile production code, unlock the badge, erase existing code, and then load SoftDevice 130 and the badge code.
+
+Note - there are additional make commands, most of them are relevant only for earlier revisions of this badge.
 
 # Building a programmer to upload your code
 What you'll need:
 * Nordic's nRF51 Development Kit - https://www.nordicsemi.com/eng/Products/nRF51-DK
 * USB cable
 * Custom adapter - schematics can be found [here](https://github.com/HumanDynamics/OpenBadge/tree/master/eagle/nRF_badge/Badge_03v2-Prog)
-* Optional - Sparkfun [ISP Pogo Adapter](https://www.sparkfun.com/products/11591)
+* Optional - Sparkfun [ISP Pogo Adapter](https://www.sparkfun.com/products/11591). Alternatively, solder female programming headers to the bottom of the badge and connect it directly to the programmer
 
 # Badge Server
 ## Background
