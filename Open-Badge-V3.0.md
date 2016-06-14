@@ -18,9 +18,9 @@ First, you will need to setup the tool-chain for nRF51:
 * Set NRF_SDK_PATH in you .cshrc, .bashrc or .zshrc. For example: 
 `export NRF_SDK_PATH=/opt/nrf51sdk`
 
-Next, go to the firmware folder (e.g. firmware/nRF_badge/data_collector). Here, you can find a Makefile that can be used for compiling the code and running various badge-related actions. Each command receives a board/option and an action: make <board> <actions> . 
+Next, go to the firmware folder (e.g. firmware/nRF_badge/data_collector). Here, you can find a Makefile that can be used for compiling the code and running various badge-related actions. Each command receives a board/option and an action (or actions): `make <board> <action(s)>` . 
 
-Avilable board definitions:
+Available board definitions:
 * badge_03v4 - compiles the code for the latest layout
 * badge_03v4_noDebug - same as above, with debugging features turned off (no UART message). Useful for production
 * badge_03v4_tester - compiles a tester code for the badge. Useful for testing new badges
