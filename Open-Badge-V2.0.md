@@ -1,5 +1,5 @@
 # Intro
-The first badges we released as an Open Source badges are the 2nd version, and we tend to refer to them as "the red badges" (after the color of the PCB used for this version). 
+The first badges we released as an Open Source badges is the 2nd version. 
 
 [[https://github.com/HumanDynamics/OpenBadge/blob/master/images/v2_badge.jpg]]
 
