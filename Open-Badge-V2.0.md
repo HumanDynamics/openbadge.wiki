@@ -33,7 +33,7 @@ After you Plug in the USB Shield to your computer, it will be recognized as a ne
 
 # Badge Server
 ## Background
-Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian, but can also run on iOS.
+Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian.
 
 Every time a badge is turned on, it will wait for a server to connect and send the current time so it can initialize the badge's internal clock.
 
