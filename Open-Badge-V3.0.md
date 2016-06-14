@@ -38,6 +38,8 @@ Note - there are additional make commands, most of them are relevant only for ea
 # Building a programmer
 In order to load the code to the badge, you will need a programmer. 
 
+[[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3.jpg]]
+
 What you'll need:
 * Nordic's nRF51 Development Kit, [NRF51-DK](https://www.nordicsemi.com/eng/Products/nRF51-DK). This development kit has a Segger J-link that can be used for programming
 * Micro-USB cable, for connecting the NRF51-DK to your computer
@@ -45,9 +47,13 @@ What you'll need:
 * 16 x long male headers, 2.54mm spacing (0.1")
 * 8 x female headers, 2.54mm spacing (0.1")
 * [2x3 header](https://www.sparkfun.com/products/12807)
-* Optional - Sparkfun [ISP Pogo Adapter](https://www.sparkfun.com/products/11591). Alternatively, solder female programming headers to the bottom of the badge and connect it directly to the programmer
+* Optional - Sparkfun [ISP Pogo Adapter](https://www.sparkfun.com/products/11591) and a 6-pin cable. Alternatively, solder female programming headers to the bottom of the badge and connect it directly to the programmer
 
+After you fabricate the adapter, add the programming headers as shown in these images:
 
+[[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3_bottom.jpg]]
+
+[[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3_top.jpg]]
 
 # Badge Server
 ## Background
