@@ -35,12 +35,19 @@ For example, `make badge_03v4_noDebug flashUnlock flashErase flashS130 flashAPP`
 
 Note - there are additional make commands, most of them are relevant only for earlier revisions of this badge.
 
-# Building a programmer to upload your code
+# Building a programmer
+In order to load the code to the badge, you will need a programmer. 
+
 What you'll need:
-* Nordic's nRF51 Development Kit - https://www.nordicsemi.com/eng/Products/nRF51-DK
-* USB cable
-* Custom adapter - schematics can be found [here](https://github.com/HumanDynamics/OpenBadge/tree/master/eagle/nRF_badge/Badge_03v2-Prog)
+* Nordic's nRF51 Development Kit, [NRF51-DK](https://www.nordicsemi.com/eng/Products/nRF51-DK). This development kit has a Segger J-link that can be used for programming
+* Micro-USB cable, for connecting the NRF51-DK to your computer
+* Custom adapter. A custom adapter is requirded for connecting the programmer to the programming pins. Eagle schematics for this adapter can be found [here](https://github.com/HumanDynamics/OpenBadge/tree/master/eagle/nRF_badge/Badge_03v2-Prog). You can either order 
+* 16 x long male headers, 2.54mm spacing (0.1")
+* 8 x female headers, 2.54mm spacing (0.1")
+* [2x3 header](https://www.sparkfun.com/products/12807)
 * Optional - Sparkfun [ISP Pogo Adapter](https://www.sparkfun.com/products/11591). Alternatively, solder female programming headers to the bottom of the badge and connect it directly to the programmer
+
+
 
 # Badge Server
 ## Background
