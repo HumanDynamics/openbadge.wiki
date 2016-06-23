@@ -10,14 +10,14 @@ This is the second release of the Open Badge as an Open Source project. In this 
 
 # Compiling the firmware
 First, you will need to setup the tool-chain for nRF51:
-* A good tutorial for setting up the tool-chain can be found here - http://www.funwithelectronics.com/?id=168
-* Alternatively, install the following packages:
+* Install the following packages:
    * nRF51 SDK for linux, version 8.X. Can be found [here](https://developer.nordicsemi.com/nRF51_SDK/). Install under /opt/nrf51sdk
    * JLink Software and documentation pack. Can be found [here](https://www.segger.com/jlink-software.html)
    * GCC-arm-embedded. Can be found [here](https://launchpad.net/gcc-arm-embedded/+download). Place under /opt/gcc-arm-none-<version>
 * Set NRF_SDK_PATH in you .cshrc, .bashrc or .zshrc. by adding: `export NRF_SDK_PATH=/opt/nrf51sdk`
-* Set GNU_INSTALL_ROOT in /opt/nrf51sdk/components/toolchain/gcc/Makefile.posix to point to the location GCC-arm (e.g. /opt/gcc-arm-none-<version>/)
-
+* Set GNU_INSTALL_ROOT in /opt/nrf51sdk/components/toolchain/gcc/Makefile.posix to point to the location GCC-arm (e.g. /opt/gcc-arm-none-\<version\>/)
+* Add JLinkExe to your shell's path
+* Some more information can be found in this tutorial - http://www.funwithelectronics.com/?id=168
 
 Next, go to the firmware folder (e.g. firmware/nRF_badge/data_collector). Here, you can find a Makefile that can be used for compiling the code and running various badge-related actions. Each command receives a board/option and an action (or actions): `make <board> <action(s)>` . 
 
