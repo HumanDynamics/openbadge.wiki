@@ -115,3 +115,27 @@ datetime,voltage,sample length,array of samples
 * Samples array is an array of bytes, each represents one sample. The spacing between samples always equals sample length
 
 Depending on the version of the firmware you are using, there may be duplicates in the data - data are sent in "chunks", with each chunk holding up to 114 bytes. We allow partial chunks to be sent, and therefore the same chunk maybe be sent several times - sometimes as a partial chunk, and later as a full chunk.
+
+## Badge Broadcast Data
+Within the broadcast packet, the badge advertises with the name "BADGE" or "HDBDG", and includes useful status information in the manufacturer-specific data field.
+
+Earlier revisions of the badge firmware (before scan implementation) sent the following structure in the manufacturer data field, little-endian:  
+
+* Field length (8bit; length of following data in bytes: 9)
+* Advertising data type (8bit; manufacturer-specific data: 0xFF)
+* Company identifier (16bits; arbitrarily 0xFF00)
+* Battery voltage (32bit float)
+* Sync status (8bit; value 1 if badge has received date/time from server, 0 otherwise)
+* Collector status (8bit; value 1 if badge is collecting microphone data, 0 otherwise)
+
+Later firmware revisions condensed the existing data, and included additional information, as follows (also little-endian):
+
+* Field length (8bit; length of following data in bytes: 14)
+* Advertising data type (8bit; manufacturer-specific data: 0xFF)
+* Company identifier (16bits; arbitrarily 0xFF00)
+* Battery level (8bit unsigned; scaled so that voltage = 1V + 0.01V*batteryLevel)
+* Status flags (8bit; bit 0 is sync status, bit 1 is collector status, bit 2 is scanner status)
+* Badge ID number (16bit; configurable ID number, set by default to the CRC16 of the badge MAC address)
+* Badge group number (8bit; configurable group identifier, default 0)
+* Badge MAC address (6bytes; useful for central devices that do not make peripheral addresses accessible)
+
