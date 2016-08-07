@@ -156,6 +156,7 @@ Earlier firmware revisions (pre-scanning) support the following commands:
 * Request data since X: get microphone data since specified time
 * Identify: light an LED for a specified amount of time
 
+(incomplete table)
 | Command        | Server sends              | Badge responds           |
 | -------------- | ------------------------- | ------------------------ |
-| Status request  | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)                     |asdf                    |
+| Status request  | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)                     | -                    |
