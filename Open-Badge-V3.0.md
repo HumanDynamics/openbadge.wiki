@@ -122,7 +122,7 @@ Within the broadcast packet, the badge advertises with the name "BADGE" or "HDBD
 
 Earlier revisions of the badge firmware (before scan implementation) sent the following structure as the manufacturer data field, little-endian:  
 
-| Item                  | Length      | Description                                                      |
+| Item                  | Type        | Description                                                      |
 | --------------------- | ----------- | ---------------------------------------------------------------- |
 | Field length          | 8bit        | length of following data in bytes: 9                             |
 | Advertising data type | 8bit        | manufacturer-specific data: 0xFF                                 |
@@ -150,5 +150,12 @@ Later firmware revisions condensed the existing data, and included additional in
 The badges use the NRF UART Service (a custom service meant to emulate a UART interface) to transfer data to a central device.  The central device sends a command along with relevant parameters, and the badge responds appropriately.
 Earlier firmware revisions (pre-scanning) support the following commands:
 
+* Status request: get badge information (battery level, sync status, etc), and sync badge time
+* Start recording: start collecting microphone readings
+* Stop recording: stop collecting microphone readings
+* Request data since X: get microphone data since specified time
+* Identify: light an LED for a specified amount of time
 
-
+| Command        | Server sends              | Badge responds           |
+| -------------- | ------------------------- | ------------------------ |
+| Status request  | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)                     |asdf                    |
