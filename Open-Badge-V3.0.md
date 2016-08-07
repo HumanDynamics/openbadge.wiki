@@ -157,6 +157,7 @@ Earlier firmware revisions (pre-scanning) support the following commands:
 * Identify: light an LED for a specified amount of time
 
 (incomplete table)
+    
 | Command        | Server sends              | Badge responds           |
 | -------------- | ------------------------- | ------------------------ |
 | Status request  | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)                     | -                    |
