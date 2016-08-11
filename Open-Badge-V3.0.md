@@ -117,6 +117,16 @@ datetime,voltage,sample length,array of samples
 Depending on the version of the firmware you are using, there may be duplicates in the data - data are sent in "chunks", with each chunk holding up to 114 bytes. We allow partial chunks to be sent, and therefore the same chunk maybe be sent several times - sometimes as a partial chunk, and later as a full chunk.
 
 # Badge Broadcast Data and Communication Protocol
+The following specifications use these abbreviations for data type/width:
+| type     | definition       |
+| -------- | ---------------- |
+| (u)char  | (un)signed 8bit  |
+| (u)short | (un)signed 16bit |
+| (u)long  | (un)signed 32bit |
+| float    | 32bit float      |
+(Data is little-endian.  Brackets indicate an array)
+  
+
 ## Name and Custom Advertising Data
 Within the broadcast packet, the badge advertises with the name "BADGE" or "HDBDG", and includes useful status information in the manufacturer-specific data field.
 
@@ -124,30 +134,30 @@ Earlier revisions of the badge firmware (before scan implementation) sent the fo
 
 | Item                  | Type        | Description                                                      |
 | --------------------- | ----------- | ---------------------------------------------------------------- |
-| Field length          | 8bit        | length of following data in bytes: 9                             |
-| Advertising data type | 8bit        | manufacturer-specific data: 0xFF                                 |
-| Company identifier    | 16bit       | arbitrarily 0xFF00                                               |
-| Battery voltage       | 32bit float | value is battery voltage                                         |
-| Sync status           | 8bit        | value 1 if badge has received date/time from server, 0 otherwise |
-| Collector status      | 8bit        | value 1 if badge is collecting microphone data, 0 otherwise      |
+| Field length          | uchar       | length of following data in bytes: 9                             |
+| Advertising data type | uchar       | manufacturer-specific data: 0xFF                                 |
+| Company identifier    | ushort      | arbitrarily 0xFF00                                               |
+| Battery voltage       | float       | value is battery voltage                                         |
+| Sync status           | uchar       | value 1 if badge has received date/time from server, 0 otherwise |
+| Collector status      | uchar       | value 1 if badge is collecting microphone data, 0 otherwise      |
 
    
 Later firmware revisions condensed the existing data, and included additional information, as follows (also little-endian):
 
-| Item                  | Type   | Description                                                                  |
-| --------------------- | ------ | ---------------------------------------------------------------------------- |
-| Field length          | 8bit   | length of following data in bytes: 14                                        |
-| Advertising data type | 8bit   | manufacturer-specific data: 0xFF                                             |
-| Company identifier    | 16bit  | arbitrarily 0xFF00                                                           |
-| Battery level         | 8bit   | unsigned; scaled so that voltage = 1V + 0.01V*batteryLevel                   |
-| Status flags          | 8bit   | bit 0 is sync status, bit 1 is collector status, bit 2 is scanner status     |
-| Badge ID number       | 16bit  | configurable ID number, set by default to the CRC16 of the badge MAC address |
-| Badge group number    | 8bit   | configurable group identifier, default 0                                     |
-| Badge MAC address     | 6bytes | useful for central devices that do not make peripheral addresses accessible  |
+| Item                  | Type     | Description                                                                  |
+| --------------------- | -------- | ---------------------------------------------------------------------------- |
+| Field length          | uchar    | length of following data in bytes: 14                                        |
+| Advertising data type | uchar    | manufacturer-specific data: 0xFF                                             |
+| Company identifier    | ushort   | arbitrarily 0xFF00                                                           |
+| Battery level         | uchar    | unsigned; scaled so that voltage = 1V + 0.01V*batteryLevel                   |
+| Status flags          | uchar    | bit 0 is sync status, bit 1 is collector status, bit 2 is scanner status     |
+| Badge ID number       | ushort   | configurable ID number, set by default to the CRC16 of the badge MAC address |
+| Badge group number    | uchar    | configurable group identifier, default 0                                     |
+| Badge MAC address     | uchar[6] | useful for central devices that do not make peripheral addresses accessible  |
 
 ## Badge Communication Protocol
 
-The badges use the NRF UART Service (a custom service meant to emulate a UART interface) to transfer data to a central device.  The central device sends a command along with relevant parameters, and the badge responds appropriately.
+The badges use the NRF UART Service (a custom service to emulate a UART interface) to transfer data to a central device.  The central device sends a command along with relevant parameters, and the badge responds appropriately.
 Earlier firmware revisions (pre-scanning) support the following commands:
 
 * Status request: get badge information (battery level, sync status, etc), and sync badge time
