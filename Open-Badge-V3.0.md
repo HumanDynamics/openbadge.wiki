@@ -174,7 +174,7 @@ Earlier firmware revisions support the following commands:
 | Command        | Server sends              | Badge responds           |
 | -------------- | ------------------------- | ------------------------ |
 |    Status request   | 's' (uchar)<br>timestamp:(ulong)<br>milliseconds (ushort)      | clock status (uchar)<br>data status (uchar)<br>collector status (uchar)<br>timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)<br>battery voltage (float)       |
-|    Start recording  | '1' (uchar)<br>timestamp<sup>1</sup> (ulong)<br>milliseconds<sup>1</sup> (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
+|    Start recording  | '1' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
 |    Stop recording   | '0' (uchar) | none   |
 |    Request mic data | 'r' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)     | chunks of data (see below)  |
 |    Identify         | 'i' (uchar)<br>timeout<sup>3</sup> (ushort)    | none (lights LED)  |
@@ -209,9 +209,9 @@ Later firmware revisions include additional commands related to scanning functio
 | Command        | Server sends              | Badge responds           |
 | -------------- | ------------------------- | ------------------------ |
 |    Status request   | 's' (uchar)<br>timestamp:(ulong)<br>milliseconds (ushort)      | clock status (uchar)<br>collector status (uchar)<br>scanner status (uchar)<br>timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)<br>battery voltage (float)       |
-|    Start recording   | '1' (uchar)<br>timestamp<sup>1</sup> (ulong)<br>milliseconds<sup>1</sup> (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
+|    Start recording   | '1' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
 |    Stop recording    | '0' (uchar) | none   |
-|    Start scanning    | 'p' (uchar)<br>timestamp<sup>1</sup> (ulong)<br>milliseconds<sup>1</sup> (ushort)<br>timeout<sup>2</sup> (ushort)<br>window<sup>4</sup> (ushort)<br>interval<sup>4</sup> (ushort)<br>duration<sup>4</sup> (ushort)<br>period<sup>4</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
+|    Start scanning    | 'p' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>timeout<sup>2</sup> (ushort)<br>window<sup>4</sup> (ushort)<br>interval<sup>4</sup> (ushort)<br>duration<sup>4</sup> (ushort)<br>period<sup>4</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
 |    Stop scanning     | 'q' (uchar) | none   |
 |    Request mic data  | 'r' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)     | chunks of mic data (see below)  |
 |    Request scan data | 'b' (uchar)<br>timestamp (ulong)     | scan results (see below)  |
