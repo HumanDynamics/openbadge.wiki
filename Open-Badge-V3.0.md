@@ -118,12 +118,14 @@ Depending on the version of the firmware you are using, there may be duplicates 
 
 # Badge Broadcast Data and Communication Protocol
 The following specifications use these abbreviations for data type/width:
+
 | type     | definition       |
 | -------- | ---------------- |
 | (u)char  | (un)signed 8bit  |
 | (u)short | (un)signed 16bit |
 | (u)long  | (un)signed 32bit |
 | float    | 32bit float      |
+
 (Data is little-endian.  Brackets indicate an array)
   
 
@@ -158,16 +160,85 @@ Later firmware revisions condensed the existing data, and included additional in
 ## Badge Communication Protocol
 
 The badges use the NRF UART Service (a custom service to emulate a UART interface) to transfer data to a central device.  The central device sends a command along with relevant parameters, and the badge responds appropriately.
-Earlier firmware revisions (pre-scanning) support the following commands:
+
+### Pre-scanning firmware
+Earlier firmware revisions support the following commands:
 
 * Status request: get badge information (battery level, sync status, etc), and sync badge time
 * Start recording: start collecting microphone readings
 * Stop recording: stop collecting microphone readings
-* Request data since X: get microphone data since specified time
+* Request microphone data: get microphone data since specified time
 * Identify: light an LED for a specified amount of time
 
-(incomplete table)
     
 | Command        | Server sends              | Badge responds           |
 | -------------- | ------------------------- | ------------------------ |
-| Status request  | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)                     | -                    |
+|    Status request   | 's' (uchar)<br>timestamp:(ulong)<br>milliseconds (ushort)      | clock status (uchar)<br>data status (uchar)<br>collector status (uchar)<br>timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)<br>battery voltage (float)       |
+|    Start recording  | '1' (uchar)<br>timestamp<sup>1</sup> (ulong)<br>milliseconds<sup>1</sup> (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp (ulong)<br>ms (ushort)    |
+|    Stop recording   | '0' (uchar) | none   |
+|    Request mic data | 'r' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)     | chunks of data (see below)  |
+|    Identify         | 'i' (uchar)<br>timeout<sup>3</sup> (ushort)    | none (lights LED)  |
+<sup>1</sup>The badge responds with its previous internal time (0 if unsynced) before syncing itself with the timestamp received from the server.    
+<sup>2</sup>The badge will stop collecting microphone data a specified number of minutes after it last received a command from the server.  0 for no timeout.    
+<sup>3</sup>Number of seconds to light LED.  0 to turn off LED.
+
+The badge sends the server chunks of microphone data consisting of a header packet:
+* timestamp (ulong)
+* ms (ushort)
+* battery voltage (float)
+* sample period in ms (ushort)
+* number of samples in chunk (uchar)
+
+followed by an array of data samples (uchar), in packets of up to 20bytes.
+
+The last chunk of data is followed by a null header (comprised of zeroes) to mark the end of transmission.
+
+### Scanning firmware
+
+Later firmware revisions include additional commands related to scanning functionality, and slightly modify the status command response.
+* Status request: get badge information (battery level, sync status, etc), and sync badge time
+* Start recording: start collecting microphone readings
+* Stop recording: stop collecting microphone readings
+* Start recording: start performing scans
+* Stop recording: stop performing scans
+* Request microphone data: get microphone data since specified time
+* Request scan data: get scan data since specified time
+* Identify: light an LED for a specified amount of time
+
+    
+| Command        | Server sends              | Badge responds           |
+| -------------- | ------------------------- | ------------------------ |
+|    Status request   | 's' (uchar)<br>timestamp:(ulong)<br>milliseconds (ushort)      | clock status (uchar)<br>collector status (uchar)<br>scanner status (uchar)<br>timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)<br>battery voltage (float)       |
+|    Start recording   | '1' (uchar)<br>timestamp<sup>1</sup> (ulong)<br>milliseconds<sup>1</sup> (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp (ulong)<br>ms (ushort)    |
+|    Stop recording    | '0' (uchar) | none   |
+|    Start scanning    | 'p' (uchar)<br>timestamp<sup>1</sup> (ulong)<br>milliseconds<sup>1</sup> (ushort)<br>timeout<sup>2</sup> (ushort)<br>window<sup>4</sup> (ushort)<br>interval<sup>4</sup> (ushort)<br>duration<sup>4</sup> (ushort)<br>period<sup>4</sup> (ushort)    | timestamp (ulong)<br>ms (ushort)    |
+|    Stop scanning     | 'q' (uchar) | none   |
+|    Request mic data  | 'r' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)     | chunks of mic data (see below)  |
+|    Request scan data | 'b' (uchar)<br>timestamp (ulong)     | scan results (see below)  |
+|    Identify          | 'i' (uchar)<br>timeout<sup>3</sup> (ushort)    | none (lights LED)  |
+<sup>1</sup>The badge responds with its previous internal time (0 if unsynced) before syncing itself with the timestamp received from the server.    
+<sup>2</sup>The badge will stop collecting microphone/scan data a specified number of minutes after it last received a command from the server.  0 for no timeout.    
+<sup>3</sup>Number of seconds to light LED.  0 to turn off LED.
+<sup>4</sup>Scan timing parameters.  0 for default.  "Window" and "Interval" set the duty cycle of the radio during a scan: the radio is active for [window] milliseconds every [interval] milliseconds.  "Duration" sets the duration of a scan in seconds (known as "timeout" in the Nordic API) and "Period" sets how often the badge performs a scan, in seconds.
+
+The badge sends the server chunks of microphone data consisting of a header packet:
+  * timestamp (ulong)
+  * ms (ushort)
+  * battery voltage (float)
+  * sample period in ms (ushort)
+  * number of samples in chunk (uchar)
+
+followed by an array of data samples (uchar), in packets of up to 20bytes.
+
+
+The badge sends the server scan results each consisting of a header packet:
+  * timestamp (ulong)
+  * number of devices seen in scan (uchar)
+
+followed by an array of device information, in packets of up to 20bytes.  Each device is reported with the following data:
+  * ID (ushort)
+  * average RSSI (char)
+  * number of times seen (char)
+
+
+The last chunks of mic/scan data are followed by a corresponding null header (comprised of zeroes) to mark the end of transmission.
