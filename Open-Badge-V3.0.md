@@ -208,7 +208,7 @@ Later firmware revisions include additional commands related to scanning functio
     
 | Command        | Server sends              | Badge responds           |
 | -------------- | ------------------------- | ------------------------ |
-|    Status request<br>[Badge assignment]<sup>5</sup>   | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>[ID (ushort)]<sup>5</sup><br>[group # (uchar)]<sup>5</sup>      | clock status (uchar)<br>collector status (uchar)<br>scanner status (uchar)<br>timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)<br>battery voltage (float)       |
+|    Status request<br>[Badge assignment]<sup>5</sup>   | 's' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>[ID (ushort)]<sup>5</sup><br>[group # (uchar)]<sup>5</sup>      | clock status (uchar)<br>scanner status (uchar)<br>collector status (uchar)<br>timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)<br>battery voltage (float)       |
 |    Start recording   | '1' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>timeout<sup>2</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
 |    Stop recording    | '0' (uchar) | none   |
 |    Start scanning    | 'p' (uchar)<br>timestamp (ulong)<br>milliseconds (ushort)<br>timeout<sup>2</sup> (ushort)<br>window<sup>4</sup> (ushort)<br>interval<sup>4</sup> (ushort)<br>duration<sup>4</sup> (ushort)<br>period<sup>4</sup> (ushort)    | timestamp<sup>1</sup> (ulong)<br>ms<sup>1</sup> (ushort)    |
