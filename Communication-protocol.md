@@ -14,7 +14,7 @@ The following specifications use these abbreviations for data type/width:
 ## Name and Custom Advertising Data
 Within the broadcast packet, the badge advertises with the name "BADGE" or "HDBDG", and includes useful status information in the manufacturer-specific data field.
 
-Earlier revisions of the badge firmware (before scan implementation) sent the following structure as the manufacturer data field, little-endian:  
+Earlier revisions of the badge firmware (before scan implementation, release 1.1) sent the following structure as the manufacturer data field, little-endian:  
 
 | Item                  | Type        | Description                                                      |
 | --------------------- | ----------- | ---------------------------------------------------------------- |
@@ -26,7 +26,7 @@ Earlier revisions of the badge firmware (before scan implementation) sent the fo
 | Collector status      | uchar       | value 1 if badge is collecting microphone data, 0 otherwise      |
 
    
-Later firmware revisions condensed the existing data, and included additional information, as follows (also little-endian):
+Later firmware revisions (release 1.2 and later) condensed the existing data, and included additional information, as follows (also little-endian):
 
 | Item                  | Type     | Description                                                                  |
 | --------------------- | -------- | ---------------------------------------------------------------------------- |
@@ -43,7 +43,7 @@ Later firmware revisions condensed the existing data, and included additional in
 
 The badges use the NRF UART Service (a custom service to emulate a UART interface) to transfer data to a central device.  The central device sends a command along with relevant parameters, and the badge responds appropriately.
 
-### Pre-scanning firmware
+### Pre-scanning firmware (release 1.1)
 Earlier firmware revisions support the following commands:
 
 * Status request: get badge information (battery level, sync status, etc), and sync badge time
@@ -75,7 +75,7 @@ followed by an array of data samples (uchar), in packets of up to 20bytes.
 
 The last chunk of data is followed by a null header (comprised of zeroes) to mark the end of transmission.
 
-### Scanning firmware
+### Scanning firmware (release 1.2)
 
 Later firmware revisions include additional commands related to scanning functionality, and slightly modify the status command response.
 * Status request: get badge information (battery level, sync status, etc), and sync badge time
