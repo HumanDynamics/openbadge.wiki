@@ -115,3 +115,6 @@ datetime,voltage,sample length,array of samples
 * Samples array is an array of bytes, each represents one sample. The spacing between samples always equals sample length
 
 Depending on the version of the firmware you are using, there may be duplicates in the data - data are sent in "chunks", with each chunk holding up to 114 bytes. We allow partial chunks to be sent, and therefore the same chunk maybe be sent several times - sometimes as a partial chunk, and later as a full chunk.
+
+# Communication protocol
+See the [[Communication-protocol|Communication-protocol]] page
