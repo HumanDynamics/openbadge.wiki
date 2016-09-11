@@ -83,7 +83,7 @@ make -j4
 sudo make install
 ```
 
-Then you need to establish a new Python Virtualenv
+Optional - create a new Python Virtualenv
 ```
 cd Place/Where/You/Store/Envs/
 virtualenv env
