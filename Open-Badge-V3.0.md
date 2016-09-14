@@ -104,7 +104,9 @@ sudo pip install -r requirements.txt
 
 The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available.
 
-## Data and data format
+## Data and file format
+Note - the file format below is obsolete. This section will be updated soon.
+
 The badge server stores the data received from each badge in a separate file (each file name is based on the MAC address). Data is stored in CSV format with the following structure:
 
 datetime,voltage,sample length,array of samples
