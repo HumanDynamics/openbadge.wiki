@@ -35,7 +35,7 @@ Later firmware revisions (release 1.2 and later) condensed the existing data, an
 | Company identifier    | ushort   | arbitrarily 0xFF00                                                           |
 | Battery level         | uchar    | unsigned; scaled so that voltage = 1V + 0.01V*batteryLevel                   |
 | Status flags          | uchar    | bit 0 is sync status, bit 1 is collector status, bit 2 is scanner status     |
-| Badge ID number       | ushort   | configurable ID number, set by default to the CRC16 of the badge MAC address |
+| Badge ID number       | ushort   | configurable ID number, set by default to the CRC16-CCIT-FALSE of the badge MAC address |
 | Badge group number    | uchar    | configurable group identifier, default 0                                     |
 | Badge MAC address     | uchar[6] | useful for central devices that do not make peripheral addresses accessible  |
 
