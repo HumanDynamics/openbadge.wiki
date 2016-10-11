@@ -16,6 +16,14 @@ We provide an Ansible playbook that can be used for deploying the (python) hubs.
 hub1 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key.pub
 hub2 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key.pub
 ```
+* Create an .env file to be sent to the hubs. Set your server ip address, etc:
+```
+sudo mkdir /etc/ansible/openbadge-hub-py
+sudo touch /etc/ansible/openbadge-hub-py/.env
+sudo chmod a+w /etc/ansible/openbadge-hub-py/.env
+echo "BADGE_SERVER_ADDR=1.1.1.1" > /etc/ansible/openbadge-hub-py/.env 
+echo "BADGE_SERVER_PORT=8000" >> /etc/ansible/openbadge-hub-py/.env
+```
 
 * Prepare you hubs (see below)
 
