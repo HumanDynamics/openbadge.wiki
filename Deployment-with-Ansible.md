@@ -22,11 +22,10 @@ hub2 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key.pub
 * go to OpenBadge/playbook and run: ansible-playbook main.yml
 
 # Configure hubs
-* Download the Raspbian lite (2016-05-27-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
-   * In linux:
-      * unmount volumes
-      * sudo dd bs=4M if=2016-09-23-raspbian-jessie-lite.img of=/dev/mmcblk0 		
-      * sync
+* Download the Raspbian lite (2016-05-27-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). In linux:
+   * unmount volumes
+   * sudo dd bs=4M if=2016-09-23-raspbian-jessie-lite.img of=/dev/mmcblk0 		
+   * sync
 * Connect to raspberry pi and run config tool: sudo raspi-config
    * Change hostname (badgepi-xx)
    * Change password
