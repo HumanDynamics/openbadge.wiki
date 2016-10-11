@@ -19,7 +19,7 @@ hub2 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key.pub
 
 * Prepare you hubs (see below)
 
-* go to OpnBadge/playbook and run: ansible-playbook main.yml
+* go to OpenBadge/playbook and run: ansible-playbook main.yml
 
 # Configure hubs
 * Download the Raspbian lite (2016-05-27-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md)
