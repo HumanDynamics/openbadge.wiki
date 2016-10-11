@@ -29,7 +29,7 @@ echo "BADGE_SERVER_PORT=8000" >> /etc/ansible/openbadge-hub-py/.env
 
 * Prepare you hubs (see below)
 
-* go to OpenBadge/playbook and run: ansible-playbook main.yml
+* go to openbadge/playbook and run: ansible-playbook main.yml
 
 # Configure hubs
 * Download the Raspbian lite (2016-05-27-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). In linux:
