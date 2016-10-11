@@ -8,8 +8,10 @@ We provide an Ansible playbook that can be used for deploying the (python) hubs.
       * badgepi-key.pub - this goes to the hub
 
 * Install ansible:
-   * sudo pip install ansible
-   * Sudo mkdir -p /etc/ansible
+```
+sudo pip install ansible
+sudo mkdir -p /etc/ansible
+```
 * Add your servers to ansible config file (sudo vi /etc/ansible/hosts):
 ```
 [pi]
