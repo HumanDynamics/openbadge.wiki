@@ -39,45 +39,7 @@ Note - there are additional make commands, most of them are relevant only for ea
 # Building a programmer
 In order to load the code to the badge, you will need a programmer. 
 
-[[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3.jpg]]
-
-What you'll need:
-* Nordic's nRF51 Development Kit, [NRF51-DK](https://www.nordicsemi.com/eng/Products/nRF51-DK). This development kit has a Segger J-link that can be used for programming
-* Micro-USB cable, for connecting the NRF51-DK to your computer
-* Custom adapter. A custom adapter is requirded for connecting the programmer to the programming pins. Eagle schematics for this adapter can be found [here](https://github.com/HumanDynamics/OpenBadge/tree/master/eagle/nRF_badge/Badge_03v2-Prog). You can either order 
-* 16 x long male headers, 2.54mm spacing (0.1")
-* 8 x female headers, 2.54mm spacing (0.1")
-* [2x3 header](https://www.sparkfun.com/products/12807)
-* Optional - Sparkfun [ISP Pogo Adapter](https://www.sparkfun.com/products/11591) and a 6-pin cable. Alternatively, solder female programming headers to the bottom of the badge and connect it directly to the programmer
-
-After you fabricate the adapter, add the programming headers as shown in these images:
-
-[[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3_bottom.jpg]]
-
-[[https://github.com/HumanDynamics/OpenBadge/blob/master/images/programmer_v3_top.jpg]]
-
-When using the programmer, make sure to align the programming pins correctly.
-
-## Programmer frame
-If you are programming many badges at once and have access to a laser cutter, it may be helpful to build a frame to help hold the badges in place and allow you to more easily press them into place on the pins. The end product looks something like this:
-
-[[https://github.com/kyeb/OpenBadge/blob/master/images/programmer_frame.jpg]]
-
-First, wire the pogo adapter to the programming header as shown in the following pictures:
-
-[[https://github.com/kyeb/OpenBadge/blob/master/images/programmer_wiring.jpg]]
-
-[[https://github.com/kyeb/OpenBadge/blob/master/images/programmer_wiring2.jpg]]
-
-We used a combination of soldering to the pogo pcb (using the included wires from the SparkFun kit) and heat shrink tubing for attaching to a 2x3 header piece.
-
-Next, laser cut the 3 necessary pieces. The top and bottom main pieces should be around 3mm acrylic, and the top badge-shaped template piece should be the thickness of a badge pcb for optimal comfort.
-
-From there, just put all of the pieces together using [size] screws. You can adjust the height to your liking, but we found best to use 2 spacers totaling [cm] centimeters between the bottom and top acrylic parts.
-
-[[https://github.com/kyeb/OpenBadge/blob/master/images/programmer_spacers.jpg]]
-
-And now you have a cradle for holding your new badges as they are programmed! Your hands will appreciate this if you're planning on programming more than a few badges at once.
+See info here - https://github.com/mitmedialab/rhythm-badge-programmer
 
 # Badge Hub
 Once you finish programming all of your badges, you can use the badge hub to initialize the badges and periodically pull data. For more information: [openbadge-hub-py](https://github.com/HumanDynamics/openbadge-hub-py/wiki). 
